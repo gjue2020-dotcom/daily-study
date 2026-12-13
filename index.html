@@ -1,0 +1,185 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#194e3b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon192.png">
+<link rel="apple-touch-icon" href="./icon192.png">
+<title>매일공부</title>
+<style>
+*{box-sizing:border-box}body{--paper:#faf8f0;--ink:#192c25;--tone:#206047;--line:#d8d8ca;--muted:#656b61;--serif:"AppleMyungjo","Nanum Myeongjo",serif;margin:0;background:var(--paper);color:var(--ink);font:16px "Apple SD Gothic Neo",sans-serif;word-break:keep-all;letter-spacing:-.03em}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}button{background:none;border:none;padding:0;cursor:pointer}button:hover,a:hover{color:var(--tone);opacity:.76}svg{vertical-align:middle}header,nav,.tools,.brand,.tag,.row,footer,.meta{display:flex;align-items:center}header{height:80px;border-bottom:1px solid var(--line);padding:0 max(5%,(100% - 1140px)/2);gap:60px}.brand{font:bold 26px var(--serif);letter-spacing:-.075em;gap:10px;color:var(--tone)}nav{gap:32px;font-weight:600;height:100%}nav button:first-child{color:var(--tone);border-bottom:2px solid;height:100%}.tools{margin-left:auto;gap:22px}.tools button{min-width:26px;height:38px}.saved{color:var(--tone)}.saved svg{fill:currentColor}.size{font-size:19px;font-weight:600}.size small{font-size:13px}
+main{width:min(90%,1100px);margin:auto;padding-bottom:30px}.meta{justify-content:space-between;margin:38px 0 0;font-size:15px;font-weight:600}.meta span{display:flex;align-items:center;gap:8px}.meta span+span{color:var(--muted);font-size:14px}
+.chapters{display:flex;margin-top:17px;border-block:1px solid var(--line)}.chapters button{flex:1;padding:19px 4px;font-weight:600;font-size:18px;color:var(--muted);position:relative}.chapters button+button:before{content:"";position:absolute;left:0;height:20px;border-left:1px solid var(--line)}i{font:italic 18px Georgia;margin-right:12px}.chapters .active{color:var(--tone);box-shadow:0 2px var(--tone)}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding:22px 0 26px;border-bottom:1px solid var(--line)}.art{width:100%;display:block}.tag{color:var(--tone);gap:12px;font-size:15px;font-weight:600}.tag b{padding:5px 12px;border-radius:30px;background:var(--tone);color:white}h1{font:700 clamp(31px,3.48vw,48px)/1.38 var(--serif);letter-spacing:-.065em;margin:21px 0 24px;text-wrap:balance}a{color:var(--muted);font-size:14px;line-height:1.65;text-decoration:none;display:block;max-width:95%;overflow-wrap:anywhere}a svg{margin-left:5px}
+article{max-width:720px;margin:43px auto 0;font:var(--fs,19px)/1.98 var(--serif);letter-spacing:-.022em}p{margin:0 0 1.35em}footer{max-width:720px;border-top:1px solid var(--line);margin:44px auto;padding-top:24px;justify-content:space-between;color:var(--tone);font-weight:bold}
+dialog{background:var(--paper);color:inherit;border:0;border-radius:20px;width:min(92%,520px);padding:28px}dialog::backdrop{background:#121a1866}.row{justify-content:space-between}h2{margin:0}input{width:100%;background:transparent;border:1px solid var(--line);padding:12px;border-radius:8px;margin-top:20px}.item{display:block;text-align:left;padding:18px 0;border-bottom:1px solid var(--line);width:100%}.item small{display:block;color:var(--tone);margin-bottom:6px}
+@media(max-width:800px){header{height:65px;gap:22px}.brand{font-size:21px;gap:5px}.brand svg{width:25px}nav{gap:15px;font-size:14px}.tools{gap:10px}nav button:first-child{display:none}.hero{display:flex;flex-direction:column;padding-top:15px}.art{width:min(76%,350px);order:-1;margin-bottom:12px}.meta{display:flex;margin:24px 0 12px;font-size:13px}.meta span+span{font-size:12px}.chapters{display:flex;margin:0;gap:0}.chapters button{font-size:14px;text-align:center;padding:13px 0}i{display:block;font-size:13px;margin:0 0 4px}.tag{font-size:13px}h1{font-size:clamp(25px,6.8vw,34px);margin:12px 0 16px}a{font-size:13px}article{margin-top:26px;font-size:var(--fs,17px)}}
+@media(max-width:480px){header{gap:14px}.brand{font-size:18px}nav{font-size:13px;gap:10px}.tools{gap:4px}.tools svg{width:19px}.size{font-size:16px}}
+
+.filters{display:flex;gap:8px;margin:12px 0 18px}
+select,.filters input{font:inherit;color:inherit;min-width:0;border-radius:8px;padding:9px;background:transparent;border:1px solid var(--line);margin:0;flex:1}
+#results{max-height:45vh;overflow:auto}
+#results p{font-size:15px;margin:15px 0}
+.notice{background:#f7e7c9;padding:12px 5%;font-size:14px;text-align:center}
+.notice:empty{display:none}
+.notice button{font-weight:bold;text-decoration:underline;margin-left:12px}
+#hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 22px;border-radius:28px;font-size:14px;white-space:nowrap}
+#hint:empty{display:none}
+.chapters button,section,.hero>div,.item{min-width:0;overflow-wrap:anywhere}
+article{overflow-wrap:anywhere}
+article p{white-space:pre-wrap}
+.meta button{font-size:20px;width:24px}
+.meta button:disabled{color:#bbb;cursor:default}
+.empty{padding:12vh 0;text-align:center}
+@media(max-width:520px){dialog{padding:18px}.meta span{gap:4px}.chapters button{padding-inline:4px}}
+@media(max-width:355px){header{gap:8px;padding:0 3%}nav{gap:8px}.brand svg{display:none}}
+@media(max-width:480px){
+ header{gap:8px;padding:0 3%}
+ .tools button{min-width:32px;height:44px}
+ nav button{min-height:44px}
+ nav{gap:10px}
+ .chapters button{min-height:56px}
+ .meta button{height:40px}
+ .meta span{gap:2px}
+ .meta span+span{font-size:11px}
+ footer button{min-height:44px}
+}
+@media(max-width:365px){.brand svg{display:none}.tools button{min-width:28px}}
+</style>
+<header></header><div class="notice" role="status"></div><main></main><div id="hint" role="status"></div><dialog></dialog>
+<script>
+let {issues,errors}={"issues": [{"title": "2026-12-13 광시야 · 분광 · 반복 관측", "date": "2026-12-13", "uid": "2026-12-13-기술", "articles": [{"cat": "기술", "day": "일요일", "num": "1", "key": "광시야", "body": ["로먼 우주망원경이 한 번에 담는 하늘의 면적은 허블의 약 100배다. 여기서 100배는 별 하나를 얼마나 크게 확대하느냐가 아니라 한 장에 하늘을 얼마나 넓게 담느냐를 나타낸다. 로먼이 우리은하 중심부를 찍은 사진 28장을 이어 붙이자 별 약 3억 개가 한 화면에 담겼다. 넓게 찍으면 별이 빽빽한 곳과 드문 곳이 어떻게 이어지는지 한눈에 볼 수 있다."], "headline": "광시야", "source": "’허블보다 100배 넓게’…NASA 차세대 우주망원경 첫 사진 공개 | 연합뉴스 2026.12.08", "url": "https://www.yna.co.kr/view/AKR20261208055200009"}, {"cat": "기술", "day": "일요일", "num": "2", "key": "분광", "body": ["한국과 미국이 함께 개발한 스피어엑스는 약 6개월 동안 하늘 전체를 적외선으로 관측했다. 빛을 파장별로 나눠 살피는 기술을 분광이라고 한다. 이 망원경은 적외선을 102개 구간으로 나눠 밝기를 측정했다. 공개된 지도에서 붉게 보이는 우주먼지는 눈에 보이지 않는 적외선 신호를 빨간색으로 표시한 것이다. 뜨거운 수소 가스가 내는 빛에는 파란색을 입혔다."], "headline": "분광", "source": "우주를 102가지 색으로 보다…스피어엑스 첫 전천지도 공개 | 연합뉴스 2025.12.19", "url": "https://www.yna.co.kr/view/AKR20251219050400017"}, {"cat": "기술", "day": "일요일", "num": "3", "key": "반복 관측", "body": ["칠레 루빈 천문대는 10시간 분량의 관측 자료에서 소행성 2,104개를 새로 발견했다. 사진 한 장에서는 소행성도 별처럼 작은 점으로 보일 수 있다. 같은 하늘을 시간차를 두고 찍으면 멀리 있는 별들 사이로 자리를 옮긴 점이 눈에 띈다. 같은 자리에 있는 점이 밝아졌다 어두워지면 밝기가 변하는 별인 변광성일 수 있다."], "headline": "반복 관측", "source": "세계 최대 남반구 밤하늘 관측 망원경 첫 영상 공개 | 연합뉴스 2025.06.24", "url": "https://www.yna.co.kr/view/AKR20250624064700063"}]}, {"title": "2026-12-13 이중가격 · 슈링크플레이션 · 단위가격", "date": "2026-12-13", "uid": "2026-12-13-경제", "articles": [{"cat": "경제", "day": "일요일", "num": "1", "key": "이중가격", "body": ["한국소비자연맹이 직접 방문한 음식점 45곳 중 31곳은 같은 메뉴를 매장보다 배달앱에서 더 비싸게 팔았다. 이 중 17곳은 앱으로 포장을 주문해도 배달 주문과 같은 음식값을 받았다. 배달비는 한 번만 내지만 메뉴 가격 차이는 주문한 그릇 수만큼 커진다. 한 그릇에 1천 원 차이라면 네 그릇을 포장해도 매장 주문보다 4천 원 더 든다."], "headline": "앱으로 포장하면 매장 가격일까?", "source": "연합뉴스 · 2026. 11. 27. 소비자연맹 \"배달 매장 68.9% 이중가격…포장에도 배달가 적용\"", "url": "https://www.yna.co.kr/view/AKR20261127072000030"}, {"cat": "경제", "day": "일요일", "num": "2", "key": "슈링크플레이션", "body": ["한국소비자원이 조사한 헤어 트리트먼트 한 제품의 용량은 250mL에서 200mL로 줄었다. 가격을 유지하면서 양을 줄여 단위당 가격이 오르는 현상을 슈링크플레이션이라고 한다. 한 병에 1만 원이고 한 번에 10mL씩 쓴다고 가정해 보자. 한 병으로 쓸 수 있는 횟수가 25회에서 20회로 줄면서 한 번에 드는 비용은 400원에서 500원으로 25% 오른다."], "headline": "용량이 20% 줄면 왜 25% 비싸질까?", "source": "연합뉴스 · 2024. 8. 26. 소비자원, 트리트먼트·오메가3 등 용량 줄인 상품 11개 적발", "url": "https://www.yna.co.kr/view/AKR20240826078700030"}, {"cat": "경제", "day": "일요일", "num": "3", "key": "단위가격", "body": ["한국소비자단체협의회가 2024년 12월 온라인몰에서 같은 200g짜리 즉석밥을 비교했다. 여섯 개 묶음은 한 개에 682원, 열 개 묶음은 729원이었다. 큰 묶음이 개당 약 6.9% 더 비쌌다. 포장 크기가 다를 때는 한 개나 100g처럼 같은 양을 기준으로 가격을 비교하면 어느 쪽이 더 저렴한지 알 수 있다."], "headline": "큰 묶음이 더 비쌀 때", "source": "MBC 뉴스 · 2025. 4. 8. \"식품회사 온라인쇼핑몰 일부 묶음상품 오히려 더 비싸‥단위가격 확인\"", "url": "https://news.imbc.com/news/2025/econo/article/6704300_36737.html"}]}], "errors": []};
+let offline=false, timer, syncing=false;
+const live=false;
+const $=s=>document.querySelector(s), esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let d=0,n=0,marks=[],size=0
+try{
+ const stored=JSON.parse(localStorage.dailyMarks||'[]')
+ if(Array.isArray(stored)) marks=stored
+ size=Number(localStorage.dailySize)||0
+}catch{}
+const paths={search:'M18 18l4 4 M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',save:'M5 3h14v19l-7-5-7 5Z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',link:'M5 19 19 5M6 5h13v13',close:'M5 5l14 14M19 5 5 19'}
+const icon=(id,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[id]}"/></svg>`
+function art(j,key){
+const green='#194e3b',red='#df592e',cream='#fff9e6'
+j=['이중가격','슈링크플레이션','단위가격'].indexOf(key);let things=[
+`<g transform="rotate(-7 195 150)"><path fill="#af7339" d="M99 82h182l20 152H72Z"/><path fill="#e9ad62" d="M99 82l17 5 16-6 20 5 19-4 21 5 20-6 22 5 13-4 13 150H72Z"/><path d="M137 108Q135 12 176 15T216 108" stroke="#82542f" fill="none" stroke-width="9"/><circle cx="171" cy="162" r="38" fill="${red}"/><path d="M145 163h52q-27 45-52 0M161 155q-9-7 0-14m11 14q-9-7 0-14m11 14q-9-7 0-14" stroke="${cream}" stroke-width="3" fill="${cream}"/></g>
+<g transform="rotate(13 310 125)"><path fill="${cream}" stroke="#d7ceb2" d="M248 40h109v155l-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-9-6Z"/><path stroke="${green}" stroke-width="4" d="M278 59h48M260 81h83M260 95h44m19 0h20M260 108h33m30 0h20M260 121h52m11 0h20M260 137h83"/><path stroke="${green}" stroke-width="9" stroke-dasharray="2 3 4 2" d="M266 161h72"/></g>
+<path d="M320 198L448 65M334 200L466 79" stroke="#703b23" stroke-width="6"/>
+<ellipse cx="311" cy="198" rx="112" ry="34" fill="${cream}" stroke="${green}" stroke-width="5"/>
+<path d="M214 198Q235 161 268 175Q293 139 327 173Q378 153 406 201Z" fill="#f2d899"/>
+${Array.from({length:24},(_,i)=>`<ellipse cx="${238+i*51%146}" cy="${198-i*13%25}" rx="12" ry="6" fill="${[red,'#95502a',green,'#f2a243'][i%4]}" transform="rotate(${i%2?25:-18} ${238+i*51%146} 190)"/>`).join('')}
+<ellipse cx="298" cy="183" rx="39" ry="19" fill="${cream}"/><ellipse cx="299" cy="181" rx="19" ry="13" fill="#ffa31a"/>
+<path d="M198 198q115 48 226 0Q401 281 311 279T198 198" fill="${green}"/><path d="M213 215q101 42 196 0" stroke="${cream}" stroke-width="4" fill="none"/>`,
+[0,1].map(k=>`<g transform="translate(${100+k*165} ${22+k*47}) scale(${1-k*.2})"><path d="M69 58V9h-51m25 34h52" stroke="${green}" stroke-width="15" fill="none"/><rect y="54" width="140" height="188" rx="37" fill="${k?green:red}"/><rect x="13" y="103" width="114" height="94" fill="${cream}"/><path d="M39 164q0-45 55-45-5 57-55 45" fill="${k?red:green}"/><path d="M28 181h84" stroke="${green}" stroke-width="5"/></g>`).join(''),
+[0,1,2,3,4].map((k)=>`<g transform="translate(${57+(k%2)*183} ${205-Math.floor(k/2)*70})"><path d="M0 0h179l-22 60H22Z" fill="${k%2?red:green}"/><ellipse cx="89" cy="0" rx="90" ry="19" fill="${cream}" stroke="${green}" stroke-width="4"/><ellipse cx="89" cy="0" rx="65" ry="11" fill="#e4c392"/><path d="M51 36h76" stroke="${cream}" stroke-width="9"/></g>`).join('')][j]
+if(!['이중가격','슈링크플레이션','단위가격'].includes(key)){
+ things=`<g transform="rotate(-7 235 180)">
+ <path fill="#985630" d="M79 110Q150 80 240 125Q314 78 410 110V254Q327 230 240 270Q150 231 79 254Z"/>
+ <path fill="${cream}" d="M88 90Q159 60 240 114Q323 60 402 90V238Q310 210 240 255Q160 211 88 238Z"/>
+ <path fill="none" stroke="#dbbf96" stroke-width="4" d="M240 114V255"/>
+ ${Array.from({length:6},(_,i)=>`<path d="M111 ${110+i*18}q48-12 105 15M266 ${125+i*18}q55-27 111-15" stroke="${green}" stroke-width="4" fill="none"/>`).join('')}
+ <path d="M322 85v87l17-17 16 11V80Z" fill="${red}"/></g>`
+}
+return `<svg class="art"  aria-hidden="true" viewBox="0 0 490 310"><defs><filter id="grain${j}"><feTurbulence baseFrequency=".5" numOctaves="3" stitchTiles="stitch"/><feComposite in2="SourceGraphic" operator="in"/></filter><pattern id="check${j}" width="40" height="34" patternUnits="userSpaceOnUse" patternTransform="skewX(-31)"><rect width="40" height="34" fill="#f9edcd"/><path d="M10 0v34M0 8h40" opacity=".64" stroke="#81a488" stroke-width="19"/></pattern></defs>
+<g id="scene${j}"><circle cx="301" cy="138" r="116" fill="#f6c15d"/><path d="M0 243L129 190 490 232 377 304Z" fill="url(#check${j})"/><ellipse cx="244" cy="242" rx="184" ry="24" fill="#173f34" opacity=".3"/>${things}<g fill="${red}"><path d="M45 115q2 24 21 25-19 2-21 25-2-23-21-25 19-1 21-25M392 26q1 16 15 17-14 1-15 17-1-16-15-17 14-1 15-17"/></g></g><use href="#scene${j}" filter="url(#grain${j})" opacity=".32" style="mix-blend-mode:multiply"/></svg>`
+}
+const id=(x,y)=>(issues[x].articles[0].cat==='경제'?issues[x].date:issues[x].uid)+'-'+y
+function hint(message){
+ $('#hint').textContent=message
+ clearTimeout(timer)
+ timer=setTimeout(()=>$('#hint').textContent='',2200)
+}
+function go(x,y){
+ if(!issues[x])return
+ d=x;n=y;$('dialog').close();render();scrollTo(0,0)}
+function save(){let key=id(d,n);marks=marks.includes(key)?marks.filter(k=>k!==key):[...marks,key];try{
+ localStorage.dailyMarks=JSON.stringify(marks)
+ hint(marks.includes(key)?'북마크에 저장했습니다':'북마크를 해제했습니다')
+}catch{hint('이 창에서만 변경됩니다')}
+render()}
+function applySize(){
+ if(size)document.body.style.setProperty('--fs',[0,21,24][size]+'px')
+ else document.body.style.removeProperty('--fs')
+}
+function resizeText(){
+ size=(size+1)%3
+ applySize()
+ try{localStorage.dailySize=size}catch{}
+ hint(['기본 글자','큰 글자','아주 큰 글자'][size])
+}
+function statusLine(){
+ const note=$('.notice')
+ note.replaceChildren()
+ if(offline)note.textContent='연결이 끊겼어요. 브라우저를 다시 열면 자동으로 연결됩니다.'
+ else if(errors.length)note.textContent='갱신하지 못한 문서가 있어요. 파일 형식과 날짜 중복을 확인하세요. '+errors.join(', ')
+ else if(d>0)note.innerHTML='<button onclick="go(0,0)">최신 글 보기 · '+issues[0].date+' · '+issues[0].articles[0].cat+' →</button>'
+}
+
+function render(){
+statusLine()
+if(!issues.length){
+ $('header').innerHTML='<strong class="brand">매일공부</strong>'
+ $('main').innerHTML='<div class="empty"><h2>첫 번째 글을 기다리고 있어요</h2><p>파일 구축의 분야별 폴더에 Word 문서를 저장하세요.</p></div>'
+ return
+}
+let issue=issues[d],a=issue.articles[n],on=marks.includes(id(d,n))
+document.title=issue.title+' | 매일공부'
+$('header').innerHTML=`<button class="brand" onclick="go(0,0)"><svg width="35" height="34" viewBox="0 0 36 34" fill="currentColor"><circle cx="18" cy="9" r="7" fill="#e67b3c"/><path d="M1 10Q12 10 17 17V32Q10 26 1 26M35 10Q24 10 19 17V32Q26 26 35 26" stroke="var(--paper)"/></svg>매일공부</button><nav><button onclick="go(0,0)">${issue.date===new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'})&&d===0?'오늘의 공부':'최신 공부'}</button><button onclick="openList(0)">아카이브</button><button onclick="openList(1)">북마크</button></nav><div class="tools"><button title="검색" onclick="openList(2)">${icon('search')}</button><button class="size" title="글자 크기 변경" onclick="resizeText()">가<small>가</small></button><button title="${on?'북마크 해제':'북마크 저장'}" aria-pressed="${on}" class="${on?'saved':''}" onclick="save()">${icon('save')}</button></div>`
+$('main').innerHTML=`<div><div class="meta"><span>${issues.length>1?`<button title="이전 호" onclick="go(${d+1},0)" ${d===issues.length-1?'disabled':''}>‹</button>`:''}${issue.date.replaceAll('-','. ')} &nbsp;·&nbsp; ${esc(a.day)}${issues.length>1?`<button title="다음 호" onclick="go(${d-1},0)" ${!d?'disabled':''}>›</button>`:''}</span><span>${icon('clock',16)} 10분 이내</span></div><div class="chapters">${issue.articles.map((b,j)=>`<button onclick="go(${d},${j})" class="${j===n?'active':''}"><i>${esc(b.num)}</i>${esc(b.key)}</button>`).join('')}</div></div><section><div class="hero"><div><div class="tag"><b>${esc(a.cat)}</b>${esc(a.num)} &nbsp; ${esc(a.key)}</div><h1>${esc(a.headline)}</h1><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source)}${icon('link',15)}<br><small>${esc(a.url)}</small></a></div>${art(n,a.key)}</div><article>${a.body.map(p=>'<p>'+esc(p)+'</p>').join('')}</article><footer><button onclick="scrollTo(0,0)">맨 위로 ↑</button><button onclick="go(${d},${(n+1)%3})">${n===2?'첫 글로':esc(issue.articles[n+1].key)} →</button></footer></section>`
+}
+function openList(k){
+ const box=$('dialog')
+ box.dataset.list=k
+ box.innerHTML=`<div class="row"><h2>${['아카이브','북마크','검색'][k]}</h2>
+ <button title="닫기" onclick="this.closest('dialog').close()">${icon('close')}</button></div>
+ <input type="search" aria-label="검색어" placeholder="날짜, 키워드, 본문 검색" autofocus>
+ <div class="filters"><select aria-label="분야"><option value="">전체 분야</option>
+ ${['경제','기술','인문','사회','문화'].map(cat=>'<option>'+cat+'</option>').join('')}</select>
+ <input type="date" aria-label="학습일"></div><div id="results"></div>`
+ box.oninput=filterList
+ filterList()
+ box.showModal()
+}
+function filterList(){
+ const saved=$('dialog').dataset.list==='1'
+ const q=$('input').value.trim().normalize().toLowerCase()
+ const cat=$('select').value,date=$('input[type=date]').value
+ const matches=[]
+ issues.forEach((z,x)=>{
+  if(date&&date!==z.date)return
+  z.articles.forEach((a,y)=>{
+   if(saved&&!marks.includes(id(x,y))||cat&&a.cat!==cat)return
+   const text=[z.date,a.key,a.cat,a.headline,a.source,...a.body].join(' ').normalize().toLowerCase()
+   if(!text.includes(q))return
+   matches.push(`<button class="item" onclick="go(${x},${y})"><small>${z.date} · ${esc(a.cat)} / ${esc(a.key)}</small>${esc(a.headline)}</button>`)
+  })
+ })
+ $('#results').innerHTML=matches.join('')||'<p>'+(saved&&!marks.length?'글 상단의 책갈피를 눌러 저장하세요.':'검색 결과가 없습니다.')+'</p>'
+}
+async function sync(){
+ if(syncing||document.hidden)return
+ syncing=true
+ try{
+  const response=await fetch('/data',{signal:AbortSignal.timeout(8000)})
+  if(!response.ok)throw Error()
+  const data=await response.json()
+  offline=false
+  errors=data.errors
+  if(JSON.stringify(issues)!==JSON.stringify(data.issues)){
+   const current=issues[d]?.uid
+   issues=data.issues
+   d=issues.findIndex(i=>i.uid===current)
+   if(d<0){d=0;n=0}
+   render()
+   if($('dialog').open)filterList()
+   hint('새 내용을 반영했습니다')
+  }
+ }catch{offline=true}
+ finally{syncing=false;statusLine()}
+}
+applySize()
+render()
+if(live){
+ setInterval(sync,5000)
+ document.addEventListener('visibilitychange',sync)
+}
+</script></html>
